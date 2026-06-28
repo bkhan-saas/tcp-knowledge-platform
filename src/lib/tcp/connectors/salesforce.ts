@@ -2,7 +2,8 @@ import type { ChannelConnector, Inquiry } from './index';
 import { getSecret } from '../secrets';
 export class SalesforceConnector implements ChannelConnector {
   kind = 'salesforce' as const;
-  constructor(private conn: { secret_ref: string; config: any }) {}
+  private conn: { secret_ref: string; config: any }
+  constructor(conn: { secret_ref: string; config: any }) { this.conn = conn }
   private async token() {
     const c = await getSecret(this.conn.secret_ref);
     const res = await fetch(`${c.instanceUrl}/services/oauth2/token`, {
